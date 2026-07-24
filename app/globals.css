@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/*  Fonts (shipped in /public/fonts — private learning clone only)     */
+/* ------------------------------------------------------------------ */
+@font-face {
+  font-family: "sohne-var";
+  src: url("/fonts/Sohne-var.woff2") format("woff2");
+  font-weight: 1 1000; /* variable */
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SourceCodePro";
+  src: url("/fonts/SourceCodePro-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens (single source of truth) — §3 of design.md           */
+/* ------------------------------------------------------------------ */
+:root {
+  /* Brand (brand book) */
+  --color-white: #ffffff;
+  --color-brand: #635bff; /* Hyacinth Blue — primary action */
+  --color-brand-hover: #5449e6; /* darker press state */
+  --color-ink: #0a2540; /* Prussian Blue — dark surface / headings */
+  --color-ink-alt: #0d1738; /* deep indigo dark section */
+  --color-text: #425466; /* Dark Denim — body text */
+  --color-accent: #ff5f25; /* Neon Orange */
+
+  /* Surfaces / tints */
+  --color-bg: #ffffff;
+  --color-surface: #f6f9fc; /* muted panels */
+  --color-footer: #f8fafd;
+  --color-tint-lav: #edecfb;
+  --color-border: #e3e8ee;
+
+  /* Text roles */
+  --text-heading: var(--color-ink);
+  --text-body: var(--color-text);
+  --text-on-dark: #ffffff;
+  --text-muted-on-dark: #adb5d0;
+  --link: var(--color-brand);
+
+  /* Fonts */
+  --font-sans: "sohne-var", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SourceCodePro", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type scale — fluid clamp(min mobile, preferred, max desktop) */
+  --fs-hero: clamp(34px, 4.2vw, 56px);
+  --fs-h2: clamp(28px, 3vw, 40px);
+  --fs-h3: clamp(22px, 2vw, 28px);
+  --fs-stat: clamp(40px, 4.4vw, 60px);
+  --fs-lead: clamp(18px, 1.4vw, 21px);
+  --fs-body: clamp(16px, 1.1vw, 17px);
+  --fs-small: clamp(13px, 1vw, 14px);
+  --fs-eyebrow: clamp(13px, 1vw, 14px);
+
+  /* Radii / borders / shadows */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --shadow-card: 0 2px 5px -1px rgba(50, 50, 93, 0.1), 0 1px 3px -1px rgba(0, 0, 0, 0.08);
+  --shadow-pop: 0 15px 35px rgba(50, 50, 93, 0.1), 0 5px 15px rgba(0, 0, 0, 0.07);
+
+  /* Layout */
+  --container: 1080px;
+  --section-pad-y: 96px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --section-pad-y: 56px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+* {
+  box-sizing: border-box;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Custom cursor (Sweezy "Enchanted Diamond Sword") — hotspot at the  */
+/*  blade tip (top-left). 32x32 for cross-browser support (Firefox     */
+/*  ignores cursor images larger than 32px). `cursor` is inherited, so */
+/*  the sword cascades everywhere; clickable elements get the pointer  */
+/*  sword instead.                                                     */
+/* ------------------------------------------------------------------ */
+html {
+  cursor: url("/cursors/cursor.png") 3 3, auto;
+}
+
+a,
+button,
+label,
+summary,
+select,
+[role="button"],
+[role="link"],
+[onclick],
+.cursor-pointer,
+input[type="button"],
+input[type="submit"],
+input[type="checkbox"],
+input[type="radio"] {
+  cursor: url("/cursors/pointer.png") 3 3, pointer;
+}
+
+/* Disabled controls fall back to the not-allowed system cursor. */
+button:disabled,
+[disabled],
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Offset in-page anchor jumps so the fixed header doesn't overlap targets. */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--text-body);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-heading);
+  font-weight: 500;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reusable primitives                                                */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: calc(var(--container) + 48px);
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+
+  @media (max-width: 767px) {
+    .container-page {
+      padding-inline: 20px;
+    }
+  }
+
+  .section {
+    padding-block: var(--section-pad-y);
+  }
+}
+
+/* Hide scrollbars on horizontal carousels while keeping scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
